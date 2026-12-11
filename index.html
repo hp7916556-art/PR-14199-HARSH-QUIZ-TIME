@@ -1,0 +1,80 @@
+
+<!doctype html>
+<html lang="en" data-bs-theme="light">
+
+<head>
+    <title>MCQ Quiz</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    />
+</head>
+
+<body style="background: linear-gradient(to right, #dfe1e3, #7e61c7);"
+      class="min-vh-100">
+
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-4">
+                <div class="card">
+                    <div class="card-body">
+
+                        <h3>MCQ Quiz</h3>
+
+                        <h5 id="question"></h5>
+
+                        <div id="answers"></div>
+
+                        <p id="result"></p>
+
+                        <button class="btn btn-primary mt-3"
+                            id="next" onclick="nextQuestion()">
+                            Next Question
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="resultModal">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+
+                <div class="modal-header">
+                    <h5>Quiz Result</h5>
+                </div>
+
+                <div class="modal-body">
+
+                    <p>Total Questions: <span id="totalQuestions"></span></p>
+
+                    <p>Correct Answers: <span id="correctAnswers"></span></p>
+
+                    <p>Wrong Answers: <span id="wrongAnswers"></span></p>
+
+                    <p>Percentage: <span id="percentage"></span></p>
+
+                </div>
+
+                <div class="modal-footer">
+                    <button class="btn btn-primary"
+                        onclick="location.reload()">
+                        Restart Quiz
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="./script.js"></script>
+
+</body>
+</html>
