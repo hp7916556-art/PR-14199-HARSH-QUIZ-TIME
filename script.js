@@ -36,6 +36,7 @@ let currentQus = 0;
 
 const displayQuestion = document.getElementById('question');
 const answers = document.getElementById('answers');
+const message = document.getElementById('message');
 
 const nextQuestion = () => {
 
@@ -80,26 +81,44 @@ const percentage = document.getElementById('percentage');
 
 const quizResult = () => {
 
-    let finalResult = questions.reduce((result, val) => {
+    let finalResult = 0;
 
-        if (val.answer == val.yourans) {
-            return result += 1;
+    for (let i = 0; i < questions.length; i++) {
+
+        if (questions[i].answer == questions[i].yourans) {
+            finalResult++;
         }
-
-        return result;
-
-    }, 0);
+    }
 
     totalQuestions.textContent = questions.length;
-
     correctAnswers.textContent = finalResult;
-
     wrongAnswers.textContent = questions.length - finalResult;
-
     percentage.textContent = (finalResult / questions.length) * 100 + "%";
+
+    if (finalResult == 5) {
+        message.textContent = "Excellent";
+    }
+    else if (finalResult == 4) {
+        message.textContent = "Very Good";
+    }
+    else if (finalResult == 3) {
+        message.textContent = "Good";
+    }
+    else if (finalResult == 2) {
+        message.textContent = "Keep Learning";
+    }
+    else if (finalResult == 1) {
+        message.textContent = "Try Again";
+    }
+    else {
+        message.textContent = "Poor";
+    }
 
     const modal = new bootstrap.Modal(resultModal);
     modal.show();
 };
+
+
+
 
 nextQuestion();
